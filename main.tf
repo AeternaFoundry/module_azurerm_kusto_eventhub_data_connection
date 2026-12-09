@@ -16,5 +16,15 @@ resource "azurerm_kusto_eventhub_data_connection" "kusto_eventhub_data_connectio
   mapping_rule_name       = each.value.mapping_rule_name
   retrieval_start_date    = each.value.retrieval_start_date
   table_name              = each.value.table_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

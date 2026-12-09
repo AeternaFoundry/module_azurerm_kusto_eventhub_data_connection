@@ -18,6 +18,11 @@ Optional:
     - mapping_rule_name
     - retrieval_start_date
     - table_name
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +41,12 @@ EOT
     mapping_rule_name       = optional(string)
     retrieval_start_date    = optional(string)
     table_name              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
